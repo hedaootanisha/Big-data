@@ -26,3 +26,44 @@ for item in ["apple", "banana", "cherry"]:
 for item in ["apple", "banana", "mango", "grape"]:
     print(item, ":", "Probably Present" if bf.contains(item)
           else "Definitely Not Present")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class BloomFilter:
+    bits = [0] * 100
+
+    def hashes(self, x):
+        return [hash(x) % 100, hash(x+"1") % 100]
+
+    def add(self, x):
+        for i in self.hashes(x):
+            self.bits[i] = 1
+
+    def contains(self, x):
+        return all(self.bits[i] for i in self.hashes(x))
+
+bf = BloomFilter()
+
+bf.add("apple")
+bf.add("banana")
+
+for x in ["apple", "banana", "mango"]:
+    print(x, ":", "Probably Present" if bf.contains(x)
+          else "Definitely Not Present")
