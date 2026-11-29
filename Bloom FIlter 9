@@ -1,0 +1,28 @@
+import hashlib
+import math
+
+class BloomFilter:
+    def __init__(self, n, p):
+        self.m = int(-n * math.log(p) / math.log(2)**2)
+        self.k = max(1, int(self.m / n * math.log(2)))
+        self.bits = [0] * self.m
+
+    def hashes(self, item):
+        return [int(hashlib.sha256((str(item) + str(i)).encode())
+                .hexdigest(), 16) % self.m for i in range(self.k)]
+
+    def add(self, item):
+        for pos in self.hashes(item):
+            self.bits[pos] = 1
+
+    def contains(self, item):
+        return all(self.bits[pos] for pos in self.hashes(item))
+
+bf = BloomFilter(20, 0.05)
+
+for item in ["apple", "banana", "cherry"]:
+    bf.add(item)
+
+for item in ["apple", "banana", "mango", "grape"]:
+    print(item, ":", "Probably Present" if bf.contains(item)
+          else "Definitely Not Present")
