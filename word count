@@ -1,0 +1,20 @@
+def mapper(text):
+    return [(word, 1) for word in text.lower().split()]
+
+def reducer(mapped_data):
+    result = {}
+
+    for word, count in mapped_data:
+        result[word] = result.get(word, 0) + count
+
+    return result
+
+text = input("Enter the text: ")
+
+mapped_data = mapper(text)
+result = reducer(mapped_data)
+
+print("Word Count Results:")
+
+for word, count in sorted(result.items()):
+    print(word, count)
