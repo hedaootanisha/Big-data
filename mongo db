@@ -1,0 +1,153 @@
+use BigDataDB
+
+// Create collection
+db.createCollection("students")
+
+// CREATE
+db.students.insertOne({name:"Rahul", age:22, branch:"CSE"})
+
+db.students.insertMany([
+    {name:"Mona", age:19, branch:"ECE"},
+    {name:"Sahil", age:23, branch:"CSE"},
+    {name:"Anusha", age:21, branch:"IT"}
+])
+
+// READ
+db.students.find()
+db.students.findOne({name:"Rahul"})
+
+// UPDATE
+db.students.updateOne({name:"Rahul"}, {$set:{age:24}})
+db.students.updateMany({branch:"CSE"}, {$set:{course:"Big Data"}})
+
+// DELETE
+db.students.deleteOne({name:"Anusha"})
+db.students.deleteMany({age:{$lt:20}})
+
+// AGGREGATION
+db.students.aggregate([
+    {$match:{age:{$gte:20}}},
+    {$group:{
+        _id:"$branch",
+        total:{$sum:1},
+        average:{$avg:"$age"},
+        maximum:{$max:"$age"},
+        minimum:{$min:"$age"}
+    }},
+    {$sort:{total:-1}}
+])
+
+// PROJECT
+db.students.aggregate([
+    {$project:{_id:0, name:1, age:1}}
+])
+
+// Final collection
+db.students.find().pretty()
+
+
+
+
+
+
+
+
+
+
+
+// Select or create database
+use BigDataDB
+
+// Create collection
+db.createCollection("students")
+
+// Insert one document
+db.students.insertOne({
+    name: "Rahul",
+    age: 22,
+    branch: "CSE"
+})
+
+// Insert multiple documents
+db.students.insertMany([
+    {name: "Mona", age: 20, branch: "ECE"},
+    {name: "Sahil", age: 23, branch: "CSE"},
+    {name: "Anusha", age: 21, branch: "IT"}
+])
+
+// Display documents
+db.students.find().pretty()
+
+// CREATE
+db.students.insertOne({
+    name: "Kiran",
+    age: 22,
+    branch: "CSE"
+})
+
+// READ
+db.students.find()
+
+db.students.findOne({name: "Kiran"})
+
+// UPDATE
+db.students.updateOne(
+    {name: "Kiran"},
+    {$set: {age: 23}}
+)
+
+db.students.updateMany(
+    {branch: "CSE"},
+    {$set: {course: "Big Data"}}
+)
+
+// DELETE
+db.students.deleteOne({name: "Kiran"})
+
+db.students.deleteMany({age: {$lt: 20}})
+
+// Display final collection
+db.students.find().pretty()
+
+// AGGREGATION OPERATIONS
+
+// Insert documents into sales collection
+db.sales.insertMany([
+    {item: "Laptop", category: "Electronics", qty: 2, price: 50000},
+    {item: "Mouse", category: "Electronics", qty: 5, price: 800},
+    {item: "Chair", category: "Furniture", qty: 3, price: 4000},
+    {item: "Table", category: "Furniture", qty: 2, price: 7000},
+    {item: "Keyboard", category: "Electronics", qty: 4, price: 1500}
+])
+
+// Match, group and calculate totals
+db.sales.aggregate([
+    {$match: {qty: {$gte: 2}}},
+    {$group: {
+        _id: "$category",
+        totalQuantity: {$sum: "$qty"},
+        averagePrice: {$avg: "$price"},
+        maximumPrice: {$max: "$price"},
+        minimumPrice: {$min: "$price"}
+    }},
+    {$sort: {totalQuantity: -1}}
+])
+
+// Project a calculated field
+db.sales.aggregate([
+    {$project: {
+        item: 1,
+        category: 1,
+        totalValue: {$multiply: ["$qty", "$price"]}
+    }}
+])
+
+
+
+
+
+
+
+
+
+
