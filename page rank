@@ -1,0 +1,25 @@
+import numpy as np
+
+d, n = 0.85, 3
+M = np.array([
+    [0, 1, 1],
+    [0, 0, 1],
+    [1, 0, 0]
+], dtype=float)
+
+M /= M.sum(axis=0)
+
+rank = np.ones(n)/n
+
+for i in range(100):
+    new = (1-d)/n + d * M.dot(rank)
+    if abs(new-rank).sum() < 0.0001:
+        rank = new
+        break
+    rank = new
+
+print("PageRank Results:")
+for p, r in zip("ABC", rank):
+    print(p, ":", round(r, 4))
+
+print("Iterations:", i+1)
